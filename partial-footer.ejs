@@ -1,0 +1,31 @@
+  <% var _s = (typeof siteSettings !== 'undefined') ? siteSettings : {}; %>
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a href="/" class="logo" style="margin-bottom:.6rem;"><svg viewBox="0 0 64 64"><use href="#gem"/></svg><b class="lt">CHEAP<span>STORE</span>.NG</b></a>
+          <p><%= _s.siteTagline || 'Cheap Free Fire Diamonds in Nigeria' %></p>
+          <p class="mt-1">Pay by bank transfer. We verify and deliver to your Player ID.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <a href="/packages">Diamond packages</a>
+          <a href="/how-it-works">How it works</a>
+          <a href="/dashboard">My orders</a>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <a href="/support">Support</a>
+          <% if (_s.supportWhatsApp) { %><a href="https://wa.me/<%= _s.supportWhatsApp.replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener">WhatsApp: <%= _s.supportWhatsApp %></a><% } %>
+          <% if (_s.supportTelegram) { %><a href="https://t.me/<%= _s.supportTelegram.replace('@','') %>" target="_blank" rel="noopener">Telegram: <%= _s.supportTelegram %></a><% } %>
+        </div>
+      </div>
+      <p class="foot-bottom">&copy; <%= new Date().getFullYear() %> CHEAPSTORE.NG. Not affiliated with Garena or Free Fire.</p>
+    </div>
+  </footer>
+  <% if (_s.supportWhatsApp && !(typeof isAdmin !== 'undefined' && isAdmin && currentPath.indexOf('/admin') === 0)) { %>
+    <a class="wa-fab" href="https://wa.me/<%= _s.supportWhatsApp.replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+  <% } %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

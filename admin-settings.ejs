@@ -1,0 +1,56 @@
+<%- include('partial-header') %>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container admin-layout">
+    <%- include('admin-sidebar', { active: 'settings' }) %>
+    <div>
+      <div class="admin-head"><div><h1>Settings</h1><p>Branding, bank details, support and live notifications.</p></div></div>
+      <% if (success === '1') { %><div class="alert alert-success">Settings saved.</div><% } %>
+      <% if (success === 'password') { %><div class="alert alert-success">Password changed successfully.</div><% } %>
+      <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+
+      <form method="POST" action="/admin/settings">
+        <div class="panel mb-2">
+          <h3>🌐 General</h3>
+          <div class="form-group"><label>Site name</label><input type="text" name="siteName" class="form-control" value="<%= settings.siteName || '' %>"></div>
+          <div class="form-group"><label>Tagline</label><input type="text" name="siteTagline" class="form-control" value="<%= settings.siteTagline || '' %>"></div>
+          <div class="form-group"><label>Announcement banner (leave empty to hide)</label><input type="text" name="announcement" class="form-control" value="<%= settings.announcement || '' %>"></div>
+          <div class="form-group"><label>Order prefix</label><input type="text" name="orderPrefix" class="form-control" value="<%= settings.orderPrefix || 'CS' %>"></div>
+          <label class="switch"><input type="checkbox" name="maintenanceMode" <%= settings.maintenanceMode ? 'checked' : '' %>> Maintenance mode (customers see a "back soon" page)</label>
+        </div>
+
+        <div class="panel mb-2">
+          <h3>🔔 Live purchase notifications</h3>
+          <p class="text-muted mb-2">Popups like “Kel*** purchased 1,000 💎” and the scrolling ticker use your real orders from the last 14 days.</p>
+          <label class="switch"><input type="checkbox" name="liveFeed" <%= settings.liveFeed === false ? '' : 'checked' %>> Show live notifications on the website</label>
+          <label class="switch"><input type="checkbox" name="liveFeedFullNames" <%= settings.liveFeedFullNames ? 'checked' : '' %>> Show full usernames (off = “Kel***”)</label>
+        </div>
+
+        <div class="panel mb-2">
+          <h3>🏦 Bank details (shown to customers)</h3>
+          <div class="form-group"><label>Bank name</label><input type="text" name="bankName" class="form-control" value="<%= settings.bankName || '' %>"></div>
+          <div class="form-group"><label>Account name</label><input type="text" name="accountName" class="form-control" value="<%= settings.accountName || '' %>"></div>
+          <div class="form-group"><label>Account number</label><input type="text" name="accountNumber" class="form-control" value="<%= settings.accountNumber || '' %>"></div>
+          <div class="form-group"><label>Instructions</label><textarea name="bankInstructions" class="form-control" rows="2"><%= settings.bankInstructions || '' %></textarea></div>
+        </div>
+
+        <div class="panel mb-2">
+          <h3>💬 Support channels</h3>
+          <div class="form-group"><label>WhatsApp number</label><input type="text" name="supportWhatsApp" class="form-control" value="<%= settings.supportWhatsApp || '' %>" placeholder="+234…"></div>
+          <div class="form-group"><label>Telegram handle</label><input type="text" name="supportTelegram" class="form-control" value="<%= settings.supportTelegram || '' %>" placeholder="@username"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Save settings</button>
+      </form>
+
+      <form method="POST" action="/admin/change-password" class="panel mt-3">
+        <h3>🔑 Change admin password (<%= adminUsername %>)</h3>
+        <div class="form-group"><label>Current password</label><input type="password" name="currentPassword" class="form-control" required></div>
+        <div class="form-group"><label>New password</label><input type="password" name="newPassword" class="form-control" required minlength="8"></div>
+        <div class="form-group"><label>Confirm new password</label><input type="password" name="confirmPassword" class="form-control" required></div>
+        <button type="submit" class="btn btn-primary">Change password</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include('partial-footer') %>

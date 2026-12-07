@@ -1,0 +1,22 @@
+<%- include('partial-header') %>
+
+<section class="section">
+  <div class="container" style="max-width:640px;">
+    <h1 class="section-title">💬 Support</h1>
+    <div class="package-card" style="transform:none;">
+      <p class="mb-2">Need help with an order or have a question? Reach us here and include your Order ID so we can help faster.</p>
+      <% if (settings.supportWhatsApp) { %>
+        <div class="row-kv"><strong>WhatsApp</strong>
+          <a href="https://wa.me/<%= settings.supportWhatsApp.replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener" class="btn btn-success btn-sm"><%= settings.supportWhatsApp %></a>
+        </div>
+      <% } %>
+      <% if (settings.supportTelegram) { %>
+        <div class="row-kv"><strong>Telegram</strong>
+          <a href="https://t.me/<%= settings.supportTelegram.replace('@','') %>" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><%= settings.supportTelegram %></a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partial-footer') %>

@@ -1,0 +1,52 @@
+<%- include('partial-header') %>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container admin-layout">
+    <%- include('admin-sidebar', { active: 'orders' }) %>
+    <div>
+      <div class="admin-head">
+        <div><h1>Orders</h1><p><%= orders.length %> shown · search by order ID, customer or Player ID</p></div>
+        <span class="pill-live"><span class="live-dot"></span> Live</span>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" class="form-control" placeholder="🔎 Search orders…" data-filter="#ordersTable">
+        <div class="chips">
+          <% [['all','All'],['pending','Pending'],['approved','Approved'],['completed','Completed'],['rejected','Rejected'],['cancelled','Cancelled']].forEach(c => { %>
+            <a href="/admin/orders?status=<%= c[0] %>" class="chip <%= currentStatus === c[0] ? 'on' : '' %>"><%= c[1] %> (<%= counts[c[0]] %>)</a>
+          <% }) %>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="ordersTable">
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Package</th><th>Player ID</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody>
+            <% if (orders.length === 0) { %>
+              <tr><td colspan="8" class="text-muted">No orders in this view yet.</td></tr>
+            <% } %>
+            <% orders.forEach(o => { %>
+              <tr>
+                <td><%= o.id %></td>
+                <td><span class="avatar"><%= (o.username || '?').charAt(0).toUpperCase() %></span><%= o.username %></td>
+                <td><%= o.packageName %></td>
+                <td><%= o.playerId %></td>
+                <td>₦<%= o.amount.toLocaleString() %></td>
+                <td><span class="badge badge-<%= o.status %>"><%= o.status %></span></td>
+                <td><%= new Date(o.createdAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' }) %></td>
+                <td style="white-space:nowrap;">
+                  <% if (o.receiptFilename) { %><a href="/uploads/<%= o.receiptFilename %>" data-receipt="/uploads/<%= o.receiptFilename %>" class="btn btn-sm btn-outline">🧾</a><% } %>
+                  <a href="/admin/orders/<%= o.id %>" class="btn btn-sm btn-primary">Review</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="receiptModal"><div class="modal-body"><button class="modal-x" type="button" aria-label="Close">✕</button><div class="modal-content"></div></div></div>
+
+<%- include('partial-footer') %>

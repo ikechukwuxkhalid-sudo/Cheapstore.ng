@@ -1,0 +1,23 @@
+<%- include('partial-header') %>
+
+<section class="section">
+  <div class="container">
+    <h1 class="section-title">💎 Diamond packages</h1>
+    <p class="section-sub">Bank transfer in naira. Diamonds are sent to your Free Fire Player ID after verification.</p>
+
+    <div class="calc reveal" id="calc" data-rate="<%= rate %>" data-pkgs='<%= JSON.stringify(products.map(p => ({ id: p.id, diamonds: p.diamonds, price: p.price }))) %>'>
+      <strong>Price calculator</strong>
+      <div class="calc-out"><b id="calcD">1,000</b><span class="text-muted">diamonds</span><b id="calcP" class="grad-text">₦0</b></div>
+      <input type="range" min="100" max="50000" step="100" value="1000" aria-label="Diamond amount">
+      <p class="form-hint mt-1"><a id="calcBest" href="/packages" class="btn btn-outline btn-sm mt-1">Closest package</a></p>
+    </div>
+
+    <div class="packages-grid">
+      <% products.forEach(p => { %>
+        <%- include('partial-pkg-card', { p: p }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partial-footer') %>

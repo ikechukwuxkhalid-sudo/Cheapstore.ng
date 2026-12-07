@@ -1,0 +1,75 @@
+<%- include('partial-header') %>
+
+<section class="section">
+  <div class="container">
+    <div class="welcome reveal">
+      <div>
+        <h1>Hey, <%= user.username %> 👋</h1>
+        <p>Track your orders and get diamonds fast.</p>
+      </div>
+      <a href="/packages" class="btn btn-primary">Buy diamonds</a>
+    </div>
+
+    <% if (unreadCount > 0) { %>
+      <div class="alert alert-info flex justify-between items-center flex-wrap gap-1">
+        <span>🔔 You have <%= unreadCount %> unread notification<%= unreadCount > 1 ? 's' : '' %>.</span>
+        <form method="POST" action="/dashboard/notifications/read">
+          <button type="submit" class="btn btn-sm btn-outline">Mark all read</button>
+        </form>
+      </div>
+    <% } %>
+
+    <% var spent = orders.filter(o => o.status === 'completed').reduce((n, o) => n + o.amount, 0);
+       var got = orders.filter(o => o.status === 'completed').reduce((n, o) => n + o.diamonds, 0); %>
+    <div class="dash-grid">
+      <div class="stat-card"><div class="label">🛒 Total orders</div><div class="value" data-count="<%= orders.length %>"><%= orders.length %></div></div>
+      <div class="stat-card" style="--glow:rgba(251,191,36,.25);--glow-b:rgba(251,191,36,.5);"><div class="label">⏳ Pending</div><div class="value" style="color:var(--warning);" data-count="<%= orders.filter(o => o.status === 'pending').length %>"><%= orders.filter(o => o.status === 'pending').length %></div></div>
+      <div class="stat-card" style="--glow:rgba(52,211,153,.25);--glow-b:rgba(52,211,153,.5);"><div class="label">✅ Completed</div><div class="value" style="color:var(--success);" data-count="<%= orders.filter(o => o.status === 'completed').length %>"><%= orders.filter(o => o.status === 'completed').length %></div></div>
+      <div class="stat-card" style="--glow:rgba(139,92,246,.3);--glow-b:rgba(139,92,246,.6);"><div class="label">💎 Diamonds received</div><div class="value" data-count="<%= got %>"><%= got.toLocaleString() %></div></div>
+    </div>
+
+    <h2 class="section-title" style="font-size:1.2rem;">🔔 Recent notifications</h2>
+    <% if (notifications.length === 0) { %>
+      <p class="text-muted">Nothing yet. Updates about your orders will show up here.</p>
+    <% } else { %>
+      <div class="package-card" style="padding:0;transform:none;">
+        <% notifications.slice(0, 8).forEach(n => { %>
+          <div style="padding:.85rem 1.25rem;border-bottom:1px solid var(--border);<%= !n.read ? 'background:rgba(34,211,238,0.07);' : '' %>">
+            <strong><%= n.title %></strong>
+            <p class="text-muted" style="font-size:.9rem;margin:.2rem 0;"><%= n.message %></p>
+            <span class="text-muted" style="font-size:.75rem;"><%= new Date(n.createdAt).toLocaleString('en-GB') %></span>
+            <% if (n.orderId) { %>
+              <a href="/orders/<%= n.orderId %>" class="btn btn-sm btn-outline" style="margin-left:.5rem;">View order</a>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <h2 class="section-title mt-3" style="font-size:1.2rem;">📦 My orders</h2>
+    <% if (orders.length === 0) { %>
+      <p class="text-muted">No orders yet. <a href="/packages">Browse packages</a></p>
+    <% } else { %>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order ID</th><th>Package</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody>
+            <% orders.slice(0, 10).forEach(o => { %>
+              <tr>
+                <td><%= o.id %></td>
+                <td><%= o.packageName %></td>
+                <td>₦<%= o.amount.toLocaleString() %></td>
+                <td><span class="badge badge-<%= o.status %>"><%= o.status %></span></td>
+                <td><%= new Date(o.createdAt).toLocaleDateString('en-GB') %></td>
+                <td><a href="/orders/<%= o.id %>" class="btn btn-sm btn-outline">View</a></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2"><a href="/dashboard/orders">View all orders →</a></p>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partial-footer') %>
